@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelulusan SMK YPLP PERWIRA 2 PURBALINGGA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-blue: #004aad;
+            --secondary-blue: #00c6ff;
+            --dark-blue: #002d6b;
+            --accent-gold: #ffd700;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Container Styles */
+        .main-container {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        /* Logo Sections */
+        .logo-header {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 60px;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+        }
+
+        h1 { font-size: 1.4rem; margin-bottom: 5px; color: var(--accent-gold); }
+        p.sub-title { font-size: 0.9rem; margin-bottom: 25px; opacity: 0.8; }
+
+        /* Login Form */
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .btn-check {
+            background: linear-gradient(to right, var(--secondary-blue), var(--primary-blue));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+        }
+
+        /* Result Section (Hidden by Default) */
+        #result-section {
+            display: none;
+        }
+
+        .congrats-card {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .status-badge {
+            background: #27ae60;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .student-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 10px 0;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Confetti Canvas */
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="main-container animate__animated animate__fadeIn">
+        <div class="logo-header">
+            <img src="49cf6e3c-5e25-4773-a0ba-6a5724986bcb.png" alt="SMK Perwira">
+            <img src="f140e4e7-a45f-4449-9981-68a615961d1c.png" alt="TKJ">
+            <img src="9ae47224-81ef-450b-b8a4-2d51d98c17b3.png" alt="TKR">
+            <img src="6c317a10-7367-4c3a-b0f5-e306b6babfde.png" alt="DKV">
+        </div>
+
+        <div id="login-section">
+            <h1>PENGUMUMAN KELULUSAN</h1>
+            <p class="sub-title">SMK YPLP PERWIRA 2 PURBALINGGA<br>Tahun Ajaran 2025/2026</p>
+            
+            <div class="login-box">
+                <input type="text" id="studentNameInput" placeholder="MASUKKAN NAMA LENGKAP ANDA" autocomplete="off">
+                <button class="btn-check" onclick="checkGraduation()">CEK STATUS</button>
+            </div>
+            <p style="font-size: 0.7rem; margin-top: 15px;">*Gunakan Huruf Kapital</p>
+        </div>
+
+        <div id="result-section" class="animate__animated">
+            <div class="congrats-card">
+                <h2 style="color: #27ae60;">SELAMAT!</h2>
+                <p>Berdasarkan hasil rapat sidang kelulusan, menyatakan bahwa:</p>
+                <div class="student-name" id="displayName">NAMA MAHASISWA</div>
+                <div class="status-badge">LULUS</div>
+                <p style="font-size: 0.9rem;">Dari SMK YPLP PERWIRA 2 PURBALINGGA.</p>
+                
+                <hr style="margin: 20px 0; border: 0.5px solid #eee;">
+                <p class="footer-note">"Masa depan adalah milik mereka yang percaya pada keindahan mimpi mereka."</p>
+                <button class="btn-check" style="margin-top: 15px;" onclick="location.reload()">KEMBALI</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // Database Nama Peserta Didik
+        const graduationList = [
+            "ADE IRAWAN", "ADILLA ALL AMMAR", "AFRI HERI SUHANA", "ALAN RADITYA NURYANTO", "ALVA SYARIFUDIN",
+            "ANDRIAN GALIH AIRLANGGA", "ARJUNA DWI BAGASKORO", "CATUR AGUNAWAN", "DESTA ADI NURIZKI", "DIAN PRATAMA",
+            "DIMAS MISTAM", "DION FATULLOH", "DWI APRI SAPUTRA", "DWI AZIS FAIZAL", "FAJAR FEBIAN FATURAHMAN",
+            "ILHAM FIRDAUS", "LISTIONO", "MELINO ALDI PRASETYO", "MUKHAMAD SUBARKAH", "NANDA AFANDI MISTIONO",
+            "NANDA AGUS SETIAWAN", "NANDA PRATAMA", "PRASETIYO", "RASYAD RAFIF AMRULLAH", "RENDY SAPUTRA",
+            "RESTU PRIA SAPUTRA", "RIKO AIFAN MAULANA", "SURIP BAROKAH", "TEGAR INDRA PRATAMA", "TOFIK NURFATONI",
+            "TUNTAS TRI HANDOYO", "ZAIN ABDU SURUUR", "ADE NURRAHMAN", "ADRIAN", "AFIF NURHIDAYAH",
+            "ANDINI MARYA PUTRI", "ANGGA NUR SETIAWAN", "ARDIAN FARISKI DWI YUDANA", "DANDI DWI FEBRIYANTO",
+            "DANI ARGA MEILANDRI", "DANIL KRISTIAN", "DEFA CATUR SAPUTRA", "DHIDIT KURNIAWAN", "DIDIK SARONO",
+            "DIMAS ANDREAN", "DIMAS KURNIAWAN", "DIVA SAFALA", "FAKHRUL HAFIZ", "FANANDA DWI SAVRIKA",
+            "GILANG ARIFIN", "GILANG DWI AFRIAN", "LAEL AL QORNA", "M. SARMADA AL FAIZ", "MUHAMMAD IQBAL PRAWIRATAMA",
+            "MUHAMMAD RIZKI AL GOZALI", "RANGGA DEWA SAPUTRA", "RASYA FEBRIEAN", "REFA TRI ASTUTI", "RISKY APRILIANSYAH PRIYANTO",
+            "RISMAN AGUNG FAUZI", "SATRIYA GIAN NUR ADIANSYAH", "SLAMET RIANTO", "SYAIFUL ANWAR", "TEGAR RAUF AL FIRMANSYAH",
+            "TRIO AGUS SETIAWAN", "YAKUB HIDAYATTULOH", "ADE AFIF SAPUTRA", "AISYAH ARIFFIANTI", "ALDILA FATMAWATI",
+            "ALFIN RAHMA DHANI", "ANDI NUGROHO", "ANGGI MAHARANI", "ARYANTI", "ERLINA SETIAWATI", "ERLITA HELMA PUTRI",
+            "FADLIANSYAH", "HANISYA PUTRI LATIFAH", "HUTRI DWI ANDANI", "KENI DWI PRATIWI", "MUHAMMAD AL FATIH AYYUBIE",
+            "NOFA NUR HASNIA", "NUR NGAENI WULANDARI", "PRASASTI NUR CAHYANING JUWITA", "PRISILA DEVIA PUTRI",
+            "RASYA EZRA PRATAMA PUTRA", "RELIGIHITNO WIDADI", "RIFQI PRATAMA", "RIZQI WAHYU PRATAMA", "RIZKI NURHIDAYAT",
+            "ROFIQ KHOIRULLAH", "SALWA NAZWA FADILAH", "SELVI ETIKA RAMADANI", "SRI MULASHE", "SYIFA TRI NURLINA",
+            "TEGAR AJI SAPUTRA", "TIYAS SUGIYARTI", "VIKA DWI INDRIYANI", "WINDA LESTARI", "ZUANA MAHARANI",
+            "ADITYA NUR SODIK", "ALFANDINUR FAUZAN", "ANIS MUSAROFAH", "CARISA AMANDA", "DEDE SUJATMIKO",
+            "DEWI SUCI AGUSTIN", "EFY TAMARILINA DWI RAHAYU", "ELMA DESTRIANA", "FARIZ ZANUAR AHMAD", "FATHMA SITA RAHMAWATI",
+            "FAWWAZ ZABIR WIDODO", "GALUH JALAN NUR CAHYA", "JOHAN ALVIANO", "KIKY DWI FEBRIANITA", "LAUDIA SAFIRA",
+            "MAULANI CATUR RAHAYU", "RAFLI NUR PRASETYO", "RHAHMADANI NURUL SIAMTI", "RENDI GERALDI", "RIFQI DZUL FATHONI",
+            "SALFA ALFIA SYAKILA", "SENDI PRAMONO", "SITI RAMADANI", "SYIFA AL GANIU", "WARYANTO"
+        ];
+
+        function checkGraduation() {
+            const input = document.getElementById('studentNameInput').value.trim().toUpperCase();
+            const loginSection = document.getElementById('login-section');
+            const resultSection = document.getElementById('result-section');
+            const displayName = document.getElementById('displayName');
+
+            if (graduationList.includes(input)) {
+                // Berhasil Login & Lulus
+                loginSection.style.display = 'none';
+                resultSection.style.display = 'block';
+                resultSection.classList.add('animate__zoomIn');
+                displayName.innerText = input;
+
+                // Animasi Confetti (Selebrasi)
+                var duration = 5 * 1000;
+                var animationEnd = Date.now() + duration;
+                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+                function randomInRange(min, max) {
+                  return Math.random() * (max - min) + min;
+                }
+
+                var interval = setInterval(function() {
+                  var timeLeft = animationEnd - Date.now();
+                  if (timeLeft <= 0) return clearInterval(interval);
+                  var particleCount = 50 * (timeLeft / duration);
+                  confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                  confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+                }, 250);
+
+            } else {
+                alert("Nama tidak ditemukan dalam daftar atau pastikan ejaan benar.");
+            }
+        }
+    </script>
+</body>
+</html>
